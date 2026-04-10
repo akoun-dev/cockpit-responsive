@@ -242,7 +242,7 @@ export function EscalationPanel() {
 
       {/* Add recipient dialog */}
       <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader><DialogTitle>Ajouter un destinataire</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div>

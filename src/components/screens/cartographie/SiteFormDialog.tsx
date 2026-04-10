@@ -173,7 +173,7 @@ export function SiteFormDialog({ open, onOpenChange, site, defaultLat, defaultLn
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isEdit ? 'Modifier le site' : 'Ajouter un site'}</DialogTitle>
         </DialogHeader>

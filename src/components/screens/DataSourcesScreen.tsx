@@ -268,7 +268,7 @@ export function DataSourcesScreen() {
 
       {/* Add/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="sm:max-w-lg">
           <DialogHeader><DialogTitle>{editingId ? 'Modifier la source' : 'Nouvelle source de données'}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Nom *</Label><Input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Dynamics 365 F&O" /></div>
