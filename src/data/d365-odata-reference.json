@@ -1,0 +1,180 @@
+{
+  "_doc": "Registre complet des entités OData Dynamics 365 F&O — Instance ANSUT",
+  "_constraints": {
+    "$orderby": "Rejeté sur la plupart des entités, trier côté client",
+    "$select_invalid_fields": "Provoque erreur 400 (ex: VendorName, TotalChargeAmount sur PO headers)",
+    "default_limit": "~1000 records sans pagination",
+    "timestamps_filter_format": "Format strict sans millisecondes: 2025-01-01T00:00:00Z",
+    "pagination": "Utiliser $top + $skip (incréments de 500 pour BC)"
+  },
+  "entities": {
+    "PurchaseOrderHeadersV2": {
+      "category": "p2p",
+      "label": "Bons de commande",
+      "p2p_step": "BC",
+      "select": "PurchaseOrderNumber,PurchaseOrderName,OrderVendorAccountNumber,InvoiceVendorAccountNumber,PurchaseOrderStatus,RequestedDeliveryDate,CurrencyCode,dataAreaId,RequesterPersonnelNumber,AccountingDate",
+      "select_enriched": "PurchaseOrderNumber,PurchaseOrderName,OrderVendorAccountNumber,PurchaseOrderStatus,RequestedDeliveryDate,CurrencyCode,dataAreaId,RequestingDepartment,PurchReqId,DocumentState,DeliveryMode,DeliveryTerm,PurchaseAgreementId,ProjectId",
+      "top": 500,
+      "pagination": "$skip increments of 500",
+      "default_filter": "AccountingDate ge 2025-01-01T00:00:00Z",
+      "notes": "VendorName et TotalChargeAmount causent erreur 400. $orderby ne fonctionne pas. Montants uniquement via PurchaseOrderLinesV2."
+    },
+    "PurchaseOrderLinesV2": {
+      "category": "p2p",
+      "label": "Lignes de commande",
+      "select": "PurchaseOrderNumber,LineNumber,ItemNumber,LineDescription,OrderedPurchaseQuantity,PurchasePrice,LineAmount,RequestedDeliveryDate,PurchaseOrderLineStatus,DefaultFinancialDimensionDisplayValue,MainAccount",
+      "top": 2000,
+      "fallbacks": ["PurchaseOrderLines"],
+      "notes": "PurchaseOrderLines (sans dimensions financières) comme fallback. LineAmount à agréger par PurchaseOrderNumber pour calculer le montant total du BC."
+    },
+    "VendorInvoiceHeaders": {
+      "category": "p2p",
+      "label": "Factures fournisseurs",
+      "p2p_step": "SF",
+      "select": "InvoiceNumber,VendorAccount,TotalInvoiceAmount,InvoiceAmount,ImportedAmount,CurrencyCode,Currency,InvoiceDate,DueDate,PurchaseOrderNumber,DocumentDate,InvoiceDescription",
+      "select_fallback": "InvoiceNumber,VendorAccount,InvoiceAmount,CurrencyCode,InvoiceDate,DueDate,PurchaseOrderNumber,DocumentDate",
+      "top": 1000,
+      "fallbacks": [
+        "VendInvoiceJour",
+        "VendorInvoiceJournalHeaders",
+        "VendInvoiceTransBiEntities",
+        "VendorInvoicesV2"
+      ],
+      "fallback_selects": {
+        "VendInvoiceJour": "InvoiceId,InvoiceAccount,InvoiceAmount,CurrencyCode,InvoiceDate,DueDate,PurchId,InvoiceAmountMST",
+        "VendorInvoiceJournalHeaders": "JournalBatchNumber,InvoiceAccount,InvoiceAmount,CurrencyCode,InvoiceDate,Description",
+        "VendInvoiceTransBiEntities": "InvoiceNumber,VendorAccountNumber,InvoiceAmount,CurrencyCode,InvoiceDate,DueDate,PaymentStatus",
+        "VendorInvoicesV2": "InvoiceNumber,VendorAccountNumber,TotalInvoiceAmount,CurrencyCode,InvoiceDate,DueDate"
+      },
+      "notes": "VendorName peut causer 400 sur certaines instances → exclu du select. Montants souvent absents dans headers → enrichir depuis lignes."
+    },
+    "VendorInvoiceLines": {
+      "category": "p2p",
+      "label": "Lignes de factures",
+      "top": 500,
+      "fallbacks": ["VendInvoiceTrans", "VendorInvoiceTransEntity"]
+    },
+    "VendorPaymentJournalLines": {
+      "category": "p2p",
+      "label": "Paiements fournisseurs",
+      "p2p_step": "PAY",
+      "select": "JournalBatchNumber,LineNumber,AccountDisplayValue,AccountType,DebitAmount,CreditAmount,CurrencyCode,TransactionDate,TransactionText,PaymentReference,Voucher,PaymentMethodName,OffsetAccountDisplayValue,OffsetAccountType",
+      "select_fallback": "JournalBatchNumber,LineNumber,AccountDisplayValue,AccountType,DebitAmount,CreditAmount,CurrencyCode,TransactionDate,TransactionText,PaymentReference,Voucher,PaymentMethodName,OffsetAccountDisplayValue,OffsetAccountType,DocumentNumber,VendorName,MarkedInvoice",
+      "top": 2500,
+      "notes": "TransactionCurrencyAmount souvent vide → utiliser DebitAmount/CreditAmount. VendorName et MarkedInvoice peuvent causer 400 → en select_fallback."
+    },
+    "PurchaseRequisitionHeaders": {
+      "category": "p2p",
+      "label": "Demandes d'achat / Expressions de Besoin",
+      "p2p_step": "DA",
+      "select_fallback": "RequisitionNumber,RequisitionName,RequisitionStatus,DefaultAccountingDate,DefaultRequestedDate,PreparerPersonnelNumber,RequisitionPurpose,DefaultBusinessJustificationDetails,DefaultProjectId,IsPurchaseRequisitionOnHold",
+      "top": 2000,
+      "notes": "ModifiedDateTime ne fonctionne pas → sync complet. $orderby peut échouer. Pas de montant dans headers (voir PurchaseRequisitionLines).",
+      "status_mapping": {
+        "Draft": "draft",
+        "InReview": "submitted",
+        "Submitted": "submitted",
+        "Approved": "validated",
+        "Rejected": "rejected",
+        "Closed": "closed",
+        "Cancelled": "cancelled"
+      },
+      "eb_candidate_fields": {
+        "eb_number": ["EBNumber", "ANSUTEBNumber", "ExpressionBesoinId"],
+        "eb_emission": ["EBEmissionDate", "ANSUTEBEmissionDate"],
+        "eb_reception_djmg": ["EBReceptionDJMGDate", "ANSUTReceptionDJMGDate"],
+        "eb_reception_sapm": ["EBReceptionSAPMDate", "ANSUTReceptionSAPMDate"],
+        "eb_affectation": ["EBAffectationDate", "ANSUTAffectationDate"],
+        "buyer": ["BuyerPersonnelNumber", "ANSUTBuyerCode"],
+        "purchase_type": ["PurchaseType", "ANSUTPurchaseType"]
+      }
+    },
+    "PurchPackingSlipJour": {
+      "category": "p2p",
+      "label": "Bordereaux de livraison / Service fait",
+      "p2p_step": "LIVR",
+      "select": "PackingSlipId,PurchId,DeliveryDate,DocumentDate,Posted,InvoiceAccount,CreatedBy",
+      "select_fallback": "PackingSlipId,PurchId,DeliveryDate,DocumentDate",
+      "top": 500,
+      "fallbacks": ["ProductReceiptHeaders", "PurchaseOrderReceiptsV2"],
+      "lines_entity": "PurchPackingSlipTrans",
+      "lines_select": "PurchId,PackingSlipId,ItemId,Qty,LineAmount,InventTransId",
+      "lines_fallbacks": ["ProductReceiptLines", "PurchaseOrderReceiptLinesV2", "VendPackingSlipTransEntity"]
+    },
+    "PurchaseAgreementHeaders": {
+      "category": "p2p",
+      "label": "Contrats cadre",
+      "top": 200,
+      "fallbacks": ["PurchAgreementHeader"],
+      "lines_entity": "PurchaseAgreementLines",
+      "lines_top": 500
+    },
+    "EmployeesV2": {
+      "category": "hr",
+      "label": "Employés",
+      "select": "PersonnelNumber,Name,FirstName,LastName,PrimaryContactEmail,TitleId,EmploymentLegalEntityId,EmploymentStartDate,EmploymentEndDate,WorkerStatus",
+      "top": 500,
+      "fallbacks": ["Workers"]
+    },
+    "Positions": {
+      "category": "hr",
+      "label": "Postes",
+      "select": "PositionId,WorkerName,WorkerPersonnelNumber,DepartmentNumber,TitleId,Description,ReportsToPositionId,IsPrimaryPosition",
+      "top": 1000,
+      "notes": "ReportsToWorker N'EXISTE PAS sur ANSUT → utiliser ReportsToPositionId"
+    },
+    "Departments": {
+      "category": "hr",
+      "label": "Départements",
+      "top": 500,
+      "notes": "Filtrer côté client: OperatingUnitTypes === 'OMDepartment'"
+    },
+    "Jobs": {
+      "category": "hr",
+      "label": "Fonctions",
+      "top": 1000
+    },
+    "EmploymentDetails": {
+      "category": "hr",
+      "label": "Détails d'emploi",
+      "top": 1000,
+      "fallbacks": ["HcmEmploymentDetails", "WorkerEmploymentDetails", "Employments"],
+      "notes": "CDD si EmploymentEndDate < 2100-01-01. CDI si EmploymentEndDate = 2154-12-31 (placeholder D365). ReportsToWorker N'EXISTE PAS sur ANSUT."
+    },
+    "VendorsV2": {
+      "category": "vendor",
+      "label": "Fournisseurs",
+      "select": "VendorAccountNumber,VendorPartyName,VendorGroupId,PaymentTermsName,CurrencyCode,PrimaryContactEmail,PrimaryContactPhone,AddressCity,AddressCountryRegionId,TaxExemptNumber,VATNumber,VendorHoldStatus,DefaultPaymentMethodName,BankAccountId",
+      "select_fallback": "VendorAccountNumber,VendorPartyName,VendorGroupId,PaymentTermsName,CurrencyCode",
+      "top": 1000,
+      "fallbacks": ["Vendors"]
+    },
+    "VendTrans": {
+      "category": "finance",
+      "label": "Transactions fournisseur",
+      "select": "Voucher,AccountNum,TransDate,DueDate,AmountCur,CurrencyCode,Invoice,PurchId,Closed,Txt,TransType,OffsetVoucher",
+      "top": 1000,
+      "fallbacks": [
+        "VendorTransactions",
+        "VendTransEntity",
+        "VendTransOpen",
+        "VendSettlement",
+        "VendPaymTrans",
+        "VendPaymTransEntity"
+      ],
+      "notes": "VendorTransactions peut être inaccessible (403/404)"
+    },
+    "GeneralJournalAccountEntry": {
+      "category": "finance",
+      "label": "Écritures Grand Livre",
+      "top": 5,
+      "notes": "Utilisé pour enrichir paiements à montant 0 via filtre Voucher"
+    },
+    "LedgerJournalLines": {
+      "category": "finance",
+      "label": "Lignes journal comptable",
+      "top": 5,
+      "notes": "Utilisé pour enrichir paiements à montant 0 via filtre Voucher"
+    }
+  }
+}

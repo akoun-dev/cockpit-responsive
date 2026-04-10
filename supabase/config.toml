@@ -1,0 +1,40 @@
+project_id = "ryzibdoweegprhohgkyb"
+
+[functions.chat-suta]
+verify_jwt = false
+
+[functions.seed-real-data]
+verify_jwt = false
+
+[functions.manage-users]
+verify_jwt = false
+
+[functions.finance-api]
+verify_jwt = false
+
+[functions.decisions-api]
+verify_jwt = false
+
+[functions.scenario-comparison]
+verify_jwt = false
+
+[functions.cartographie-api]
+verify_jwt = false
+
+[functions.p2p-copilot]
+verify_jwt = false
+
+[functions.d365-api]
+verify_jwt = false
+
+[functions.check-stale-data]
+verify_jwt = false
+
+[functions.budget-intelligence]
+verify_jwt = false
+
+[functions.ansut-notify]
+verify_jwt = false
+
+[functions.azure-ai]
+verify_jwt = false

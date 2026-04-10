@@ -1,0 +1,547 @@
+[
+  {
+    "code": "AU.1.1.1",
+    "name": "Programme d'urgence 2024-2025",
+    "row": 5
+  },
+  {
+    "code": "UU.1.1.1",
+    "name": "Déploiement wifi dans 3 universités",
+    "row": 6
+  },
+  {
+    "code": "UU.1.1.2",
+    "name": "Déploiment de salles multimédia dans 9 établissements publics secondaires",
+    "row": 7
+  },
+  {
+    "code": "AU.1.2.1",
+    "name": "Abris Gare Connectés",
+    "row": 8
+  },
+  {
+    "code": "UU.0.1.1",
+    "name": "Programme pour la promotion d'excellence ",
+    "row": 9
+  },
+  {
+    "code": "AU.1.3.1",
+    "name": "Entretien de l'environement des sites points de coupures",
+    "row": 10
+  },
+  {
+    "code": "AU.1.3.2",
+    "name": "Réhabilitation des sites points de coupures",
+    "row": 11
+  },
+  {
+    "code": "AU.1.3.3",
+    "name": "Désserte en énergie des sites points de coupures",
+    "row": 12
+  },
+  {
+    "code": "AU.1.3.4",
+    "name": "Allumage de la fibre RNHD Phase 1",
+    "row": 13
+  },
+  {
+    "code": "AU.1.3.5",
+    "name": "Allumage de la fibre RNHD Phase 2",
+    "row": 14
+  },
+  {
+    "code": "AU.1.3.6",
+    "name": "Etude Last Miles",
+    "row": 15
+  },
+  {
+    "code": "AU.1.3.7",
+    "name": "Déploiement last mile dans 10 localités",
+    "row": 16
+  },
+  {
+    "code": "AU.1.3.8",
+    "name": "Raccordement de sites au RNHD",
+    "row": 17
+  },
+  {
+    "code": "AU.1.3.9",
+    "name": "Conception & mise en œuvre d'une Solution de supervision du RNHD",
+    "row": 18
+  },
+  {
+    "code": "AU.1.3.10",
+    "name": "Acquisition de licenses pour les outils SIG",
+    "row": 19
+  },
+  {
+    "code": "AU.1.3.11",
+    "name": "Gestion des incidents réseaux",
+    "row": 20
+  },
+  {
+    "code": "AU.1.3.12",
+    "name": "Réhabilitation salle Blanche 2 plateaux",
+    "row": 21
+  },
+  {
+    "code": "AU.1.3.13",
+    "name": "Mise aux normes du site de Cocody 2 pltx",
+    "row": 22
+  },
+  {
+    "code": "AU.1.3.14",
+    "name": "Aménagement de la salle NOC de Cocody 2 pltx",
+    "row": 23
+  },
+  {
+    "code": "AU.1.3.15",
+    "name": "Extension du RNHD 80 km à Bingerville",
+    "row": 24
+  },
+  {
+    "code": "AU.1.3.16",
+    "name": "Extension du RNHD backbone à Aboisso",
+    "row": 25
+  },
+  {
+    "code": "AU.1.3.17",
+    "name": "Extension du RNHD backbone de Guiblo à Tabou",
+    "row": 26
+  },
+  {
+    "code": "AU.1.3.18",
+    "name": "Sodeci_site yamoussoukro",
+    "row": 27
+  },
+  {
+    "code": "AU.1.3.19",
+    "name": "Ageroute_ferke diawala",
+    "row": 28
+  },
+  {
+    "code": "AU.1.3.20",
+    "name": "Ageroute_urbain odienne",
+    "row": 29
+  },
+  {
+    "code": "AU.1.3.21",
+    "name": "Ageroute_urbain de man",
+    "row": 30
+  },
+  {
+    "code": "AU.1.3.22",
+    "name": "Ageroute_sassandra - san pedro",
+    "row": 31
+  },
+  {
+    "code": "AU.1.3.23",
+    "name": "Ageroute_korhogo - olleo - m'bengue",
+    "row": 32
+  },
+  {
+    "code": "AU.1.3.24",
+    "name": "Ageroute_voiries de korhogo ",
+    "row": 33
+  },
+  {
+    "code": "AU.1.3.25",
+    "name": "Ageroute_bouake satama sokoro",
+    "row": 34
+  },
+  {
+    "code": "AU.1.3.26",
+    "name": "Ageroute_dabakala - satama sokoro",
+    "row": 35
+  },
+  {
+    "code": "AU.1.3.27",
+    "name": "Ageroute_traversees des localites guiembe - dikodougou -boron",
+    "row": 36
+  },
+  {
+    "code": "AU.1.3.28",
+    "name": "Pmua_brt lot 2-ingerop pmua",
+    "row": 37
+  },
+  {
+    "code": "AU.1.3.29",
+    "name": "Ageroute_nassian-tehini",
+    "row": 38
+  },
+  {
+    "code": "AU.1.3.30",
+    "name": "Ageroute_san pedro bereby",
+    "row": 39
+  },
+  {
+    "code": "AU.1.3.31",
+    "name": "Ageroute_odienne - kibirila sud",
+    "row": 40
+  },
+  {
+    "code": "AU.1.3.32",
+    "name": "Onep_katiola - dabakala",
+    "row": 41
+  },
+  {
+    "code": "AU.1.3.33",
+    "name": "Ageroute_nassian - lambira",
+    "row": 42
+  },
+  {
+    "code": "GI.1.1.1",
+    "name": "Etude Archivage de l'ANSUT",
+    "row": 43
+  },
+  {
+    "code": "GI.1.1.2",
+    "name": "Projet  Archivage de l’ANSUT  ",
+    "row": 44
+  },
+  {
+    "code": "GI.1.1.3",
+    "name": "AMOA / MOE Etude et accompagnement à la mise en œuvre d'un projet Archivage ANSUT ",
+    "row": 45
+  },
+  {
+    "code": "GI.1.1.4",
+    "name": "Acquisition de matériels informatiques pour le projet Archives ANSUT",
+    "row": 46
+  },
+  {
+    "code": "GI.1.2.1",
+    "name": "Exploitation infrastructure Campus startup (Charges Internet + Abonnement Ligne Fixe) ",
+    "row": 47
+  },
+  {
+    "code": "GI.1.3.1",
+    "name": "Conduite de Changement - Communication (eServices)",
+    "row": 48
+  },
+  {
+    "code": "GI.1.4.1",
+    "name": "Etude et déploiement de la Dev Factory ANSUT     ",
+    "row": 49
+  },
+  {
+    "code": "GI.1.4.2",
+    "name": "Accompagnement, suivi des activités de la DevFactory (Montée en puissance)",
+    "row": 50
+  },
+  {
+    "code": "GI.1.5.1",
+    "name": "Construction d'une solution HRMS HR management système \"open Source\"  à intégrer dans le digital Wor",
+    "row": 51
+  },
+  {
+    "code": "UU.2.1.1",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme Agriculture",
+    "row": 52
+  },
+  {
+    "code": "UU.2.1.2",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme Pisciculture",
+    "row": 53
+  },
+  {
+    "code": "UU.1.2.1",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme EDUCATION ",
+    "row": 54
+  },
+  {
+    "code": "UU.3.1.1",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme Sécurité",
+    "row": 55
+  },
+  {
+    "code": "UU.3.1.2",
+    "name": "Développement , mise en œuvre, intégration  et déploiement des projets Modernisation de l'Administra",
+    "row": 56
+  },
+  {
+    "code": "UU.3.1.3",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Projet Autonomisation (Égalité des gen",
+    "row": 57
+  },
+  {
+    "code": "UU.3.1.4",
+    "name": "Internet gouvernemental (1Giga)",
+    "row": 58
+  },
+  {
+    "code": "UU.3.1.5",
+    "name": "Modernisation d'infrastructures E-gouv",
+    "row": 59
+  },
+  {
+    "code": "UU.3.1.6",
+    "name": "Convention exploitation technique (e-GOUV SNDI) 2025",
+    "row": 60
+  },
+  {
+    "code": "UU.3.1.7",
+    "name": "Exploitatation technologie plateforme Digital Work Place & DiginFactory",
+    "row": 61
+  },
+  {
+    "code": "UU.3.1.8",
+    "name": "Activation et animation du Club des DSI de l’administration",
+    "row": 62
+  },
+  {
+    "code": "GI.1.6.1",
+    "name": "Acquisition Outils de reporting, automatisation de taches répétitives liés ERP (licence, prise en ma",
+    "row": 63
+  },
+  {
+    "code": "GI.1.6.2",
+    "name": "Contrat de maintenance et support ERP - Support DYNAMICS AC    ",
+    "row": 64
+  },
+  {
+    "code": "UU.4.1.1",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme  SANTE",
+    "row": 65
+  },
+  {
+    "code": "GI.1.7.1",
+    "name": "Mise en œuvre Projet GEC Elise",
+    "row": 66
+  },
+  {
+    "code": "GI.1.7.2",
+    "name": "Developpement de nouvelles fonctionnalités de la Plateforme GEC Elise (intégration ERP…)  ",
+    "row": 67
+  },
+  {
+    "code": "GI.1.7.3",
+    "name": "Contruction de solution GEC à intégrer dans l'offre digital Workspace (Open source)    ",
+    "row": 68
+  },
+  {
+    "code": "GI.1.8.1",
+    "name": "Internalisation Exploitation eGOUV – GLPI/ Centrion/ SIEM/ SOAR/ AUDIT/ CYBERSECURITE",
+    "row": 69
+  },
+  {
+    "code": "GI.1.9.1",
+    "name": "Accompagnement ANSUT- MOE Honoraire Consultant Datacenter (KFW)",
+    "row": 70
+  },
+  {
+    "code": "GI.1.10.1",
+    "name": "Elaboration du Schéma Directeur SI ANSUT, de la Politique de sécurité et de la charte d'utilisation ",
+    "row": 71
+  },
+  {
+    "code": "GI.1.11.1",
+    "name": "Moderniser le câblage informatique du siège",
+    "row": 72
+  },
+  {
+    "code": "GI.1.11.2",
+    "name": "Acquérir et installer deux onduleurs afin d'activer  les prises ondulées pour protéger le matériel i",
+    "row": 73
+  },
+  {
+    "code": "GI.1.11.3",
+    "name": "Acquisition et mise en service de l'outil de suivi PTA",
+    "row": 74
+  },
+  {
+    "code": "GI.1.11.4",
+    "name": "Maintenance des trois UPS des locaux techniques ANSUT",
+    "row": 75
+  },
+  {
+    "code": "GI.1.11.5",
+    "name": "Maintenance évolutive des serveurs & du système de stockage ANSUT",
+    "row": 76
+  },
+  {
+    "code": "GI.1.11.6",
+    "name": "Souscription annuelle GEC Elise (130 utilisateurs)",
+    "row": 77
+  },
+  {
+    "code": "GI.1.11.7",
+    "name": "Contrat de mise à disposition des serveurs Web-13",
+    "row": 78
+  },
+  {
+    "code": "GI.1.11.8",
+    "name": "Contrat de support tech-13 - VEONE",
+    "row": 79
+  },
+  {
+    "code": "GI.1.11.9",
+    "name": "Frais de Téléphone fixe Bureaux",
+    "row": 80
+  },
+  {
+    "code": "GI.1.11.10",
+    "name": "3G/4G Employés ANSUT & internet ANSUT",
+    "row": 81
+  },
+  {
+    "code": "GI.1.11.11",
+    "name": "Téléphone Mobile Employés ANSUT",
+    "row": 82
+  },
+  {
+    "code": "UU.0.2.1",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du Programme Logement et Environnement ",
+    "row": 83
+  },
+  {
+    "code": "UU.0.2.2",
+    "name": "Développement , mise en œuvre, intégration  et déploiement du projet Smart City  (Transport intellig",
+    "row": 84
+  },
+  {
+    "code": "GI.1.12.1",
+    "name": "Maintenance curative des équipements ",
+    "row": 85
+  },
+  {
+    "code": "GI.1.13.1",
+    "name": "Co-création - Développement de solutions avec les DSI de l'Administration",
+    "row": 86
+  },
+  {
+    "code": "UU.0.3.1",
+    "name": "Matériels informatiques pour les programmes E-services -DSIS",
+    "row": 87
+  },
+  {
+    "code": "UU.0.3.1",
+    "name": "Accompagnement Agents du changement & formateurs/ projet réalisés/ ANSUT",
+    "row": 88
+  },
+  {
+    "code": "GI.1.4.1",
+    "name": "Mise en place d’un Système de management de la Qualité (SMQ) en vue de la certification",
+    "row": 89
+  },
+  {
+    "code": "GI.1.15.2",
+    "name": "Mission de renforcement du Dispositif de Maîtrise des Risques (DMR) de l’ANSUT et élaboration des pr",
+    "row": 90
+  },
+  {
+    "code": "GI.1.16.1",
+    "name": "Projet GRC (Gestion de la Gouvernance, des Risques et de la Conformité) - Acquisition de logiciel GR",
+    "row": 91
+  },
+  {
+    "code": "GI.1.17.1",
+    "name": "Missions d’audit Interne (mise en œuvre du plan d’audit 2025-2027)",
+    "row": 92
+  },
+  {
+    "code": "GI.1.18.1",
+    "name": "Evaluation du plan stratégique 2023 -2025 & élaboration du plan stratégique 2026-2030",
+    "row": 93
+  },
+  {
+    "code": "GI.1.19.1",
+    "name": "Mission structuration du portefeuille de Projets et Programmes et alignement stratégique",
+    "row": 94
+  },
+  {
+    "code": "GI.1.19.2",
+    "name": "Mission Cadre de projets des directions métier",
+    "row": 95
+  },
+  {
+    "code": "GI.1.20.1",
+    "name": "Pesée des postes",
+    "row": 96
+  },
+  {
+    "code": "GI.1.21.1",
+    "name": "Mise en place de la stratégie RH",
+    "row": 97
+  },
+  {
+    "code": "GI.1.22.1",
+    "name": "Mise en place de la stratégie Communication",
+    "row": 98
+  },
+  {
+    "code": "UU.0.4.1",
+    "name": "Mon Artisan",
+    "row": 99
+  },
+  {
+    "code": "UU.0.4.2",
+    "name": "Smart city Innovation",
+    "row": 100
+  },
+  {
+    "code": "UU.0.4.3",
+    "name": "I-Yako",
+    "row": 101
+  },
+  {
+    "code": "UU.0.4.4",
+    "name": "Dossier facile",
+    "row": 102
+  },
+  {
+    "code": "UU.2.2.1",
+    "name": "E-Pisiculture ",
+    "row": 103
+  },
+  {
+    "code": "UU.3.2.1",
+    "name": "Vrai diplôme (Sécurisation de diplômes)",
+    "row": 104
+  },
+  {
+    "code": "UU.3.2.2",
+    "name": "KITSOFT",
+    "row": 105
+  },
+  {
+    "code": "UU.4.2.1",
+    "name": "E-Santé : Digitalisation des services spécialisés de santé",
+    "row": 106
+  },
+  {
+    "code": "UU.0.4.1",
+    "name": "Connect My Zone",
+    "row": 107
+  },
+  {
+    "code": "CNU.0.1.1",
+    "name": "Etude de mise en œuvre d'un Centre d'Innovation, de Recherche & Développement (CIRD)",
+    "row": 108
+  },
+  {
+    "code": "GI.0.1.1",
+    "name": "Etude et opérationalisation de \"ANSUT Academy\"",
+    "row": 109
+  },
+  {
+    "code": "GI.0.2.1",
+    "name": "Mise en œuvre du reporting de SIGFAE (DILA)",
+    "row": 110
+  },
+  {
+    "code": "GI.0.3.1",
+    "name": "Reconciliation des factures",
+    "row": 111
+  },
+  {
+    "code": "UU.0.6.1",
+    "name": "Inclusion Financière Numérique (IFN)",
+    "row": 112
+  },
+  {
+    "code": "UU.0.7.1",
+    "name": "Indications Géographiques Protegées (IGP)",
+    "row": 113
+  }
+]

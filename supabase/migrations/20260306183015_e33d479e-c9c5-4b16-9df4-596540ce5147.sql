@@ -1,0 +1,1 @@
+ALTER TABLE public.employees ADD CONSTRAINT employees_matricule_unique UNIQUE (matricule);

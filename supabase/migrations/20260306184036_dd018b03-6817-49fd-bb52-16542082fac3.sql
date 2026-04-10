@@ -1,0 +1,1 @@
+CREATE POLICY "employees_delete_pmo_admin" ON public.employees FOR DELETE TO authenticated USING (get_user_role(auth.uid()) = ANY (ARRAY['pmo'::text, 'admin'::text]));
