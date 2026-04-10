@@ -197,7 +197,7 @@ function NewScheduleDialog({ userId, onCreated }: { userId?: string; onCreated: 
           Nouveau
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Nouveau rapport automatisé</DialogTitle>
         </DialogHeader>
@@ -227,54 +227,4 @@ function NewScheduleDialog({ userId, onCreated }: { userId?: string; onCreated: 
             </div>
             <div>
               <Label className="text-xs">Format</Label>
-              <Select value={format} onValueChange={setFormat}>
-                <SelectTrigger className="mt-1">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pdf">PDF</SelectItem>
-                  <SelectItem value="excel">Excel</SelectItem>
-                  <SelectItem value="pptx">PowerPoint</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          <div>
-            <Label className="text-xs">Modules à inclure</Label>
-            <div className="flex flex-wrap gap-1.5 mt-1.5">
-              {availableScreens.map((s) => (
-                <Badge
-                  key={s.id}
-                  variant={selectedScreens.includes(s.id) ? 'default' : 'outline'}
-                  className="cursor-pointer text-xs"
-                  onClick={() => toggleScreen(s.id)}
-                >
-                  {s.label}
-                </Badge>
-              ))}
-            </div>
-          </div>
-          <div>
-            <Label className="text-xs">Destinataires (emails séparés par des virgules)</Label>
-            <Input
-              placeholder="dg@ansut.ci, pmo@ansut.ci"
-              value={recipients}
-              onChange={(e) => setRecipients(e.target.value)}
-              className="mt-1"
-            />
-          </div>
-        </div>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline" size="sm">Annuler</Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button size="sm" onClick={handleCreate} disabled={!name.trim() || saving}>
-              {saving ? 'Création...' : 'Créer'}
-            </Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
+              <Select value={format} onValueChange={setFo
